@@ -1,0 +1,41 @@
+{
+  "segmentation": {
+    "model_type": "unet",
+    "threshold": 0.5,
+    "use_traditional_fallback": true,
+    "model_path": "models/iris_unet_model.pth"
+  },
+  "feature_extraction": {
+    "gabor_orientations": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150
+    ],
+    "gabor_frequencies": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "cnn_embedding_dim": 512,
+    "normalization_size": [
+      64,
+      512
+    ],
+    "cnn_model_path": "models/iris_cnn_model.pth"
+  },
+  "matching": {
+    "gabor_weight": 0.4,
+    "cnn_weight": 0.4,
+    "texture_weight": 0.2,
+    "identification_threshold": 0.6,
+    "verification_threshold": 0.65
+  },
+  "system": {
+    "device": "auto",
+    "batch_size": 1,
+    "max_database_size": 10000
+  }
+}
